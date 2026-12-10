@@ -870,17 +870,31 @@ function setCover(imgEl, emojiEl, song) {
 
 function openSong(key) {
   const song = SONGS[key];
-  if (!song || !song.src) return;
+  if (!song) return;
   currentSongKey = key;
-  if (songAudio.src !== new URL(song.src, location.href).href) { songAudio.src = song.src; songAudio.load(); }
-  songAudio.play().catch(() => {});
+  const playerEl = document.querySelector('#songOverlay .player');
+  if (song.src) {
+    if (songAudio.src !== new URL(song.src, location.href).href) { songAudio.src = song.src; songAudio.load(); }
+    songAudio.play().catch(() => {});
+    if (playerEl) playerEl.style.display = '';
+    showBottomPlayer();
+  } else {
+    // Work in progress with no audio yet: still open the overlay with
+    // the story, but don't play anything or show the player.
+    songAudio.pause();
+    hideBottomPlayer();
+    if (playerEl) playerEl.style.display = 'none';
+    $('ovProgress').style.width = '0%';
+    $('ovHandle').style.left = '0%';
+    $('ovCurrent').textContent = '0:00';
+    $('ovDuration').textContent = '0:00';
+  }
   $('ovTitle').textContent = song.name;
   $('ovArtist').textContent = song.artist;
   setCover($('ovCoverImg'), $('ovCoverEmoji'), song);
   $('bpTitle').textContent = song.name;
   $('bpArtist').textContent = song.artist;
   setCover($('bpCover'), $('bpEmoji'), song);
-  showBottomPlayer();
   $('ovBlocks').innerHTML = getSongContentHtml(song);
 
   const creditsWrap = $('ovCreditsWrap'), creditsEl = $('ovCredits');
