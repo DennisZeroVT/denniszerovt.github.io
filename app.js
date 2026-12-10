@@ -7,6 +7,28 @@
 /* SITE_CONTENT_START */
 const SITE_SONGS = [
   {
+    "id": "song-1796933224363",
+    "title": "Burning Away",
+    "artist": "DennisZeroVT",
+    "year": 2026,
+    "status": "Work in Progress",
+    "genres": [],
+    "coverEmoji": "🎵",
+    "badges": [{ "label": "Work in Progress", "color": "#F59E0B" }],
+    "streaming": {},
+    "blocks": [
+      { "type": "text", "heading": "About", "content": "Burning Away is about losing talent — that feeling that the thing you were good at is slowly slipping away, like it's burning out a little at a time." },
+      { "type": "text", "heading": "Theme", "content": "It's still a work in progress, so there's no audio or release date yet. I'm writing it while I'm in the middle of that feeling, not after it." }
+    ],
+    "credits": [],
+    "about": "Burning Away is about losing talent — that feeling that the thing you were good at is slowly slipping away, like it's burning out a little at a time.",
+    "thoughts": "",
+    "miscellaneous": "",
+    "behindTheScenes": "",
+    "cover": "",
+    "audio": ""
+  },
+  {
     "id": "song-1787263450989",
     "title": "Dont lose sight",
     "artist": "DennisZeroVT",
@@ -242,6 +264,18 @@ const SITE_CATEGORIES = [
   { "id": "music-production", "name": "Music Production", "color": "#E5A44C", "subs": ["Snowfall", "Originals", "Remixes", "Soundtracks", "Behind the Beat"] }
 ];
 const SITE_POSTS = [
+  {
+    "id": "post-1796933224363",
+    "title": "Working on Burning Away",
+    "category": "Music Production",
+    "subcategory": "Originals",
+    "date": "2026-12-10",
+    "color": "",
+    "blocks": [
+      { "type": "text", "content": "I'm working on a new song called Burning Away.\n\nIt's about losing talent — that slow, scary feeling that the thing you were good at is slipping away from you, like it's burning out a little at a time. I'm writing it while I'm still in the middle of that feeling.\n\nIt's a work in progress, so there's no audio or release date yet. I'll share more as it takes shape." },
+      { "type": "ref", "songId": "song-1796933224363", "note": "Burning Away — Work in Progress" }
+    ]
+  },
   {
     "id": "post-1781469379216",
     "title": "my second 200pp play",
