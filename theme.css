@@ -742,15 +742,13 @@ body.lq .topbar .brand b{text-shadow:none}
 /* ============================================================
    Song story sections: each block (About / Thoughts / Behind
    the Scenes / Miscellaneous / …) is its own darker rounded
-   panel inside the sheet, label + text together. Between
-   panels sits an obvious dusk-gold divider stripe: a 3px
-   gold gradient line centred in the gap, fading at the ends,
-   no glow, with clear breathing space (~20px) between the
-   stripe and the panel on each side. Consecutive panels get
-   the stripe automatically; explicit divider blocks in the
-   song data draw the same stripe in the same gap, so every
-   section break reads the same whether or not the data
-   carries a divider there.
+   panel inside the sheet, label + text together, with a
+   comfortable gap between panels and no automatic stripe
+   (Dennis removed the auto gold stripes 2026-12-24).
+   Explicit divider blocks added later via the CMS still
+   render as an obvious dusk-gold stripe: a 3px gold
+   gradient line fading at the ends, no glow, with clear
+   breathing space (~20px) on each side.
    HQ: translucent darker glass over the frosted sheet (no
    extra nested blur layer while the sheet scrolls).
    LQ: same panel, solid darker, no translucency.
@@ -758,7 +756,7 @@ body.lq .topbar .brand b{text-shadow:none}
    ============================================================ */
 #ovBlocks .block-text{
   position:relative;
-  margin:0 0 18px;
+  margin:0 0 20px;
   padding:22px 24px;
   border-radius:18px;
   background:linear-gradient(155deg,rgba(9,12,14,.72),rgba(5,7,9,.80));
@@ -766,34 +764,19 @@ body.lq .topbar .brand b{text-shadow:none}
   box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
 }
 #ovBlocks .block-text:last-child{margin-bottom:0}
-/* room for the divider stripe: ~20px of air each side of it */
-#ovBlocks .block-text:has(+ .block-text),
-#ovBlocks .block-text:has(+ .block-divider){margin-bottom:44px}
 #ovBlocks .block-text h4{margin-bottom:10px}
-#ovBlocks .block-text:has(+ .block-text)::after,
+/* explicit CMS divider blocks only — no automatic stripe */
 #ovBlocks .block-divider{
   height:3px;
   border-radius:999px;
   background:linear-gradient(90deg,transparent,var(--amber) 10%,var(--gold) 50%,var(--amber) 90%,transparent);
+  margin:20px 18px;opacity:1;
 }
-#ovBlocks .block-text:has(+ .block-text)::after{
-  content:"";
-  position:absolute;
-  left:18px;right:18px;bottom:-24px;
-}
-#ovBlocks .block-divider{margin:20px 18px;opacity:1}
-/* after a panel, pull the stripe up into the panel's 44px gap
-   so it sits ~20px below that panel and ~20px above the next */
-#ovBlocks .block-text + .block-divider{margin-top:-24px}
 body.lq #ovBlocks .block-text{background:#0a0e10;border-color:rgba(231,209,156,.12);box-shadow:none}
 @media (max-width:560px){
   #ovBlocks .block-text{padding:18px;border-radius:16px;margin-bottom:16px}
   #ovBlocks .block-text:last-child{margin-bottom:0}
-  #ovBlocks .block-text:has(+ .block-text),
-  #ovBlocks .block-text:has(+ .block-divider){margin-bottom:44px}
-  #ovBlocks .block-text:has(+ .block-text)::after{left:14px;right:14px;bottom:-24px}
   #ovBlocks .block-divider{margin:20px 14px}
-  #ovBlocks .block-text + .block-divider{margin-top:-24px}
 }
 
 /* ============================================================
