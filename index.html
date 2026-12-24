@@ -16,7 +16,7 @@
 <link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-<link rel="stylesheet" href="theme.css?v=modern-3">
+<link rel="stylesheet" href="theme.css?v=modern-4">
 </head>
 <body>
 <div class="backdrop" aria-hidden="true"></div>
@@ -96,14 +96,21 @@
     <h2>My <span class="outline">Music</span></h2>
     <p>Original compositions blending ambient, electronic, and orchestral elements. Tap a song to play it and read its story.</p>
   </div>
-  <div class="toolbar glass">
+  <div class="toolbar glass music-toolbar" id="songToolbar">
     <div class="search-wrap"><i class="fas fa-magnifying-glass"></i><input id="songSearch" type="search" placeholder="Search songs, artists, genres…" aria-label="Search songs"></div>
-    <select id="songSort" class="select" aria-label="Sort songs">
-      <option value="newest">Newest first</option><option value="oldest">Oldest first</option>
-      <option value="az">Title A–Z</option><option value="za">Title Z–A</option>
-    </select>
-    <select id="songStatus" class="select" aria-label="Filter by status"></select>
-    <select id="songYear" class="select" aria-label="Filter by year"></select>
+    <button id="songFilterToggle" class="filter-toggle" type="button" aria-expanded="false" aria-controls="songFilterPanel genreFilters">
+      <i class="fas fa-sliders" aria-hidden="true"></i><span>Filters</span>
+      <span id="songFilterCount" class="filter-count" hidden></span>
+      <i class="fas fa-chevron-down filter-chevron" aria-hidden="true"></i>
+    </button>
+    <div class="toolbar-filters" id="songFilterPanel">
+      <select id="songSort" class="select" aria-label="Sort songs">
+        <option value="newest">Newest first</option><option value="oldest">Oldest first</option>
+        <option value="az">Title A–Z</option><option value="za">Title Z–A</option>
+      </select>
+      <select id="songStatus" class="select" aria-label="Filter by status"></select>
+      <select id="songYear" class="select" aria-label="Filter by year"></select>
+    </div>
     <div class="seg" id="songViewToggle" role="group" aria-label="View">
       <button data-view="grid" class="active" title="Grid view" aria-label="Grid view"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 4h7v7H4zm9 0h7v7h-7zM4 13h7v7H4zm9 0h7v7h-7z"/></svg></button>
       <button data-view="list" title="List view" aria-label="List view"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z"/></svg></button>
@@ -282,6 +289,6 @@
 <div id="toast" class="toast" role="status"></div>
 <audio id="songAudio" preload="metadata"></audio>
 <noscript><p style="padding:120px 24px;text-align:center" class="muted">This site needs JavaScript to load the catalog.</p></noscript>
-<script src="app.js?v=modern-3"></script>
+<script src="app.js?v=modern-4"></script>
 </body>
 </html>

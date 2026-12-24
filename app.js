@@ -503,7 +503,16 @@ function platRowHtml(song){
   }).join('')+'</span>';
 }
 function eqHtml(){return '<span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>';}
+function updateSongFilterCount(){
+  var n=(songState.sort!=='newest'?1:0)+(songState.status!=='All'?1:0)+
+        (songState.year!=='All'?1:0)+(songState.genre!=='All'?1:0);
+  var badge=$('songFilterCount');
+  if(badge){badge.textContent=n;badge.hidden=!n;}
+  var toggle=$('songFilterToggle');
+  if(toggle)toggle.classList.toggle('has-filters',n>0);
+}
 function renderSongs(){
+  updateSongFilterCount();
   var list=filteredSongs();
   $('songResults').textContent=list.length+' song'+(list.length===1?'':'s')+(songState.search?' matching "'+songState.search+'"':'');
   $('singlesCount').textContent=list.length+' / '+SITE_SONGS.length;
@@ -562,6 +571,11 @@ function renderAlbums(){
     el.addEventListener('keydown',function(e){if(e.key==='Enter'){openAlbum(el.getAttribute('data-album'));}});
   });
 }
+$('songFilterToggle').addEventListener('click',function(){
+  var toolbar=$('songToolbar');
+  var open=toolbar.classList.toggle('filters-open');
+  this.setAttribute('aria-expanded',open?'true':'false');
+});
 $('songSearch').addEventListener('input',function(e){songState.search=e.target.value.trim().toLowerCase();renderSongs();});
 $('songSort').addEventListener('change',function(e){songState.sort=e.target.value;renderSongs();});
 $('songStatus').addEventListener('change',function(e){songState.status=e.target.value;renderSongs();});

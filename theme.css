@@ -833,3 +833,199 @@ body.lq #ovBlocks .block-text{background:#0a0e10;border-color:rgba(231,209,156,.
 @media (max-width:560px){
   .hero h1{font-size:clamp(28px,9.2vw,52px)}
 }
+
+/* ============================================================
+   Mobile optimization pass (2026-12-24)
+   Desktop is unchanged. On phones the Music toolbar becomes
+   search + a Filters toggle (sort/status/year/genre collapse
+   behind it, with an active-filter count) and one compact
+   view/size row; song cards shrink to icon-only platform
+   rows with badges that cannot collide. Frosted HQ / solid
+   LQ and calm motion are preserved.
+   ============================================================ */
+/* desktop: filter toggle hidden, selects flow as before */
+.filter-toggle{display:none}
+.toolbar-filters{display:contents}
+.filter-count{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--gold);color:#191307;font-family:var(--mono);font-size:11px;font-weight:800;line-height:1}
+.filter-count[hidden]{display:none}
+
+@media (max-width:680px){
+  main{padding:78px 14px 28px}
+  .page-head{margin:14px 0 18px}
+  .page-head h2{font-size:clamp(38px,11vw,52px)}
+  .page-head p{font-size:15px;margin-top:10px}
+  .section-label{margin:34px 0 14px;gap:12px}
+  .section-label h3{font-size:24px}
+  .results-bar{margin-top:12px}
+
+  /* top bar: brand left, HQ + hamburger pinned right */
+  .topbar{height:58px;padding:0 12px;gap:8px}
+  .topbar .brand{gap:9px;margin-right:auto;min-width:0}
+  .topbar .brand img{width:36px;height:36px;border-radius:11px}
+  .topbar .brand b{font-size:17px}
+  .hq-btn{min-width:50px;min-height:40px;padding:8px 11px}
+  .menu-btn{width:42px;height:42px;border-radius:12px}
+  .drawer{width:min(320px,88vw);padding:22px 18px calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+
+  /* ---- toolbars: compact, no longer sticky-huge ---- */
+  .toolbar{position:static;padding:10px;border-radius:18px;gap:8px;margin-bottom:10px}
+  .search-wrap{min-height:46px;padding:0 14px;gap:9px}
+  .search-wrap input{min-height:44px;font-size:16px} /* 16px stops iOS zoom-on-focus */
+  .select{min-height:46px;font-size:16px;padding:0 34px 0 14px;min-width:0}
+  .seg{padding:3px}
+  .seg button{min-width:40px;min-height:38px;padding:7px 12px}
+
+  /* Music: search + Filters on row 1, view/size on row 2 */
+  .music-toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+  .music-toolbar .search-wrap{flex:none;min-width:0}
+  .filter-toggle{
+    display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 15px;
+    border-radius:999px;border:1px solid var(--line2);background:#0f1417;color:var(--cream);
+    font-weight:800;font-size:14px;white-space:nowrap;
+    -webkit-backdrop-filter:none;backdrop-filter:none;
+  }
+  .filter-toggle i{color:var(--gold);font-size:14px}
+  .filter-toggle .filter-chevron{font-size:11px;color:var(--muted);transition:transform .2s ease}
+  .music-toolbar.filters-open .filter-chevron{transform:rotate(180deg)}
+  .filter-toggle.has-filters{border-color:rgba(231,209,156,.55)}
+  .toolbar-filters{display:none}
+  .music-toolbar.filters-open .toolbar-filters{
+    display:grid;grid-template-columns:1fr 1fr;gap:8px;grid-column:1/-1;
+  }
+  .music-toolbar.filters-open .toolbar-filters .select:first-child{grid-column:1/-1}
+  .music-toolbar .seg{justify-self:start}
+  .music-toolbar #songSizeToggle{justify-self:end}
+  /* genre pills join the collapsed filter area */
+  #genreFilters{display:none}
+  .music-toolbar.filters-open ~ #genreFilters{display:flex;margin:2px 0 4px}
+  #genreFilters .pill{min-height:38px;padding:7px 13px;font-size:13px}
+
+  /* Blog toolbar: search full width, sort + year side by side */
+  #blog .toolbar{display:grid;grid-template-columns:1fr 1fr}
+  #blog .toolbar .search-wrap{grid-column:1/-1}
+  #blog .toolbar .select{width:100%}
+  #categoryFilters,#subcategoryFilters{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  #categoryFilters::-webkit-scrollbar,#subcategoryFilters::-webkit-scrollbar{display:none}
+  #categoryFilters .pill,#subcategoryFilters .pill{flex:none;min-height:38px;padding:7px 13px;font-size:13px}
+
+  /* ---- song cards: compact at every size ---- */
+  .songs-grid,.songs-grid.size-sm{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .songs-grid.size-lg{grid-template-columns:1fr;gap:12px}
+  .song-card{border-radius:16px}
+  .song-cover{aspect-ratio:4/3}
+  .songs-grid.size-lg .song-cover{aspect-ratio:16/10}
+  .song-cover .emoji-fallback{font-size:40px}
+  .songs-grid.size-lg .song-cover .emoji-fallback{font-size:52px}
+  /* badges: year moves into the artist line (S/M), status pill
+     shrinks and caps its width — overlap is impossible */
+  .song-year{display:none}
+  .songs-grid.size-lg .song-year{display:block;top:10px;left:10px;font-size:10px;padding:5px 9px}
+  .artist-year{display:inline}
+  .songs-grid.size-lg .artist-year{display:none}
+  .song-status{top:10px;right:10px;max-width:calc(100% - 20px)}
+  .song-status .status-pill{font-size:8.5px;letter-spacing:.07em;padding:5px 8px;min-height:22px;white-space:nowrap;max-width:100%}
+  .song-play-hover{width:38px;height:38px;right:10px;bottom:10px}
+  .eq{left:10px;bottom:10px}
+  .song-body,.songs-grid.size-lg .song-body{padding:12px 13px 13px}
+  .song-title,.songs-grid.size-lg .song-title{font-size:17px}
+  .songs-grid.size-lg .song-title{font-size:21px}
+  .song-artist{font-size:12.5px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .chips{flex-wrap:nowrap;overflow:hidden;height:22px;margin-top:9px}
+  .chips:empty{display:flex}
+  .chip{font-size:10.5px;padding:3px 8px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+  .song-note{display:none}                 /* M/S: no about excerpt */
+  .songs-grid.size-lg .song-note{display:-webkit-box;-webkit-line-clamp:2;font-size:13.5px;margin-top:10px}
+  /* platforms: one icon-only row, like S */
+  .songs-grid .song-card .plat-row{flex-wrap:nowrap;gap:4px;padding-top:11px;min-height:34px;align-items:center}
+  .songs-grid .song-card .plat-row a{
+    gap:0;width:auto;height:auto;min-height:0;flex:1 1 0;max-width:26px;aspect-ratio:1;
+    padding:0;justify-content:center;border-radius:50%;font-size:0;
+    display:inline-flex;align-items:center;text-align:center;line-height:1;
+  }
+  .songs-grid .song-card .plat-row a i{
+    font-size:11px;width:1em;height:1em;margin:0;
+    display:flex;align-items:center;justify-content:center;text-align:center;line-height:1;
+  }
+  .plat-none-label{min-height:23px;padding:2px 9px;font-size:11px}
+  .empty-note{padding:36px 18px;font-size:15px}
+
+  /* list view rows */
+  .songs-grid.list-view{grid-template-columns:1fr;gap:8px}
+  .song-row{gap:11px;padding:10px 12px 10px 10px;border-radius:16px}
+  .row-thumb{width:50px;height:50px;border-radius:12px}
+  .row-main .t{font-size:16.5px}
+  .row-title-line{flex-wrap:wrap;row-gap:5px}
+  .row-status .status-pill{font-size:8.5px;padding:4px 8px;min-height:21px}
+  .row-main .s{margin-top:4px}
+  .row-play{width:42px;height:42px}
+
+  /* ---- home ---- */
+  .hero{gap:12px}
+  .hero-main{padding:22px 18px}
+  .hero-sub{font-size:15.5px;margin-top:12px}
+  .hero-cta{margin-top:20px;gap:9px}
+  .hero-cta .btn{flex:1 1 150px;justify-content:center;min-height:48px;padding:12px 16px;font-size:14px;white-space:nowrap}
+  .stream-rail{margin-top:16px;gap:7px}
+  .stream-rail a{min-height:40px;padding:8px 13px;font-size:12.5px;gap:7px}
+  .featured-card{padding:16px}
+  .featured-main{gap:13px}
+  .featured-cover{width:92px;height:92px;border-radius:16px}
+  .featured-play{width:38px;height:38px}
+  .featured-title{font-size:25px}
+  .featured-sub{font-size:13px}
+  .featured-platforms{margin-top:14px;padding-top:13px}
+  .featured-platforms .plat-row a{min-height:36px;padding:7px 11px;font-size:11.5px}
+  .stats{gap:10px}
+  .stat{padding:14px}
+  .stat .num{font-size:30px}
+  .duo-card{padding:20px}
+  .duo-card h3{font-size:25px}
+  .marquee{padding:12px 0}
+
+  /* ---- blog / people ---- */
+  .post-card{padding:20px 18px;border-radius:18px}
+  .post-title{font-size:29px;margin-bottom:13px}
+  .block-text p{font-size:15.5px;line-height:1.7}
+  .people-grid{grid-template-columns:1fr;gap:12px}
+  .person-top{height:96px}
+  .person-avatar{width:80px;height:80px;left:18px;bottom:-28px;border-radius:24px}
+  .person-body{padding:42px 18px 18px}
+  .person-name{font-size:24px}
+  .person-bio{font-size:14px}
+
+  /* ---- sheets / player / dock / footer ---- */
+  .sheet{padding:22px 16px 28px;border-radius:20px 20px 0 0;max-height:96dvh}
+  .sheet-close{top:14px;right:14px;width:44px;height:44px}
+  .song-hero{gap:18px;margin-top:10px}
+  .song-cover-lg{max-width:238px;border-radius:20px}
+  .overlay-title{font-size:34px}
+  .overlay-artist{font-size:15.5px}
+  .wave{margin-top:22px}
+  .player-controls{gap:10px;margin-top:16px}
+  .ctl{width:48px;height:48px}
+  .ctl-main{width:64px;height:64px}
+  .player-controls .volume{margin-left:0;flex:1 1 100%}
+  .player-controls .volume input{flex:1;width:auto}
+  .overlay-section{margin-top:28px}
+  .stream-btn{min-height:44px;padding:10px 15px;font-size:13px}
+  .credit-row{padding:12px;gap:12px}
+  .person-hero{gap:16px}
+  .person-hero img{width:96px;height:96px;border-radius:26px}
+  .dock{width:calc(100vw - 16px);bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .dock-inner{gap:9px;padding:9px 11px 9px 9px}
+  .dock-thumb{width:46px;height:46px}
+  .dock .ctl{width:42px;height:42px}
+  .dock .ctl-main{width:50px;height:50px}
+  .dock-meta .t{font-size:14px}
+  .site-footer{margin-top:52px;padding:28px 18px 24px}
+  .footer-word{font-size:34px;margin-bottom:24px}
+  .footer-grid{gap:22px}
+  .footer-link{min-height:36px;padding:5px 0}
+}
+@media (max-width:380px){
+  .topbar .brand b{font-size:15.5px}
+  .hq-btn{min-width:46px;padding:8px 9px}
+  .filter-toggle{padding:0 12px;font-size:13.5px}
+  .song-title{font-size:16px}
+  .hero-cta .btn{flex-basis:100%}
+}
