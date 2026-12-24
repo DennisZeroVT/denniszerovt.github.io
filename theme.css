@@ -1029,3 +1029,48 @@ body.lq #ovBlocks .block-text{background:#0a0e10;border-color:rgba(231,209,156,.
   .song-title{font-size:16px}
   .hero-cta .btn{flex-basis:100%}
 }
+
+/* ============================================================
+   Mobile grid sizes must actually differ (<=680px):
+   S = dense 3-column browse grid (cover + title + artist/year,
+       status as a coloured dot, no genre chips, no platform
+       row — platforms live in the overlay / M / L),
+   M = 2-column compact card (genre chips + icon platforms),
+   L = 1-column full card (about excerpt, bigger cover/type).
+   Desktop S/M/L are untouched.
+   ============================================================ */
+@media (max-width:680px){
+  .songs-grid.size-sm{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .songs-grid.size-sm .song-card{border-radius:14px;min-width:0}
+  .songs-grid.size-sm .song-cover{aspect-ratio:1}
+  .songs-grid.size-sm .song-cover .emoji-fallback{font-size:30px}
+  /* status shrinks to a solid coloured dot: "WORK IN PROGRESS"
+     text cannot fit a 3-column card, and a dot can never
+     collide with the (hidden) year badge */
+  .songs-grid.size-sm .song-status{top:7px;right:7px;max-width:none}
+  .songs-grid.size-sm .status-pill{
+    width:22px;height:22px;min-height:22px;padding:0;gap:0;
+    font-size:0;letter-spacing:0;justify-content:center;
+  }
+  .songs-grid.size-sm .status-pill::before{width:8px;height:8px;flex:none}
+  .songs-grid.size-sm .song-play-hover{width:30px;height:30px;right:7px;bottom:7px}
+  .songs-grid.size-sm .song-play-hover svg{width:14px;height:14px}
+  .songs-grid.size-sm .eq{left:7px;bottom:7px;height:18px;padding:4px 6px}
+  .songs-grid.size-sm .song-body{padding:9px 9px 10px;min-width:0}
+  .songs-grid.size-sm .song-title{
+    font-size:13.5px;line-height:1.15;min-height:2.3em;
+    overflow-wrap:break-word;
+  }
+  .songs-grid.size-sm .song-artist{font-size:11px;margin-top:3px}
+  .songs-grid.size-sm .chips,
+  .songs-grid.size-sm .chips:empty{display:none}
+  .songs-grid.size-sm .song-note{display:none}
+  .songs-grid.size-sm .song-card .plat-row{display:none}
+}
+@media (max-width:380px){
+  .songs-grid.size-sm{gap:7px}
+  .songs-grid.size-sm .song-body{padding:8px 8px 9px}
+  .songs-grid.size-sm .song-title{font-size:13px}
+  .songs-grid.size-sm .status-pill{width:20px;height:20px;min-height:20px}
+  .songs-grid.size-sm .song-play-hover{width:28px;height:28px}
+}
