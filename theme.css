@@ -822,3 +822,14 @@ body.lq #ovBlocks .block-text{background:#0a0e10;border-color:rgba(231,209,156,.
   .stat{padding:15px 16px}
   .stat .num{font-size:32px}
 }
+
+/* ============================================================
+   Hero name horizontal (2026-12-24): DennisZeroVT reads
+   left-to-right on one line instead of stacking down.
+   DENNIS cream, ZERO outlined gold, VT gold — inline.
+   ============================================================ */
+.hero h1{font-size:clamp(38px,4.8vw,70px);line-height:1.02;white-space:nowrap;letter-spacing:-.015em}
+.hero h1 .outline{display:inline}
+@media (max-width:560px){
+  .hero h1{font-size:clamp(28px,9.2vw,52px)}
+}
