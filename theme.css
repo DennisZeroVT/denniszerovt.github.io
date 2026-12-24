@@ -310,8 +310,14 @@ button.credit-name:hover{color:var(--accent)}
 .footer-bottom{margin-top:40px;padding-top:22px;border-top:1px solid var(--line);font-size:12.5px;color:var(--text-secondary)}
 
 /* ---- LQ / performance mode ---- */
-body.optimized .glass,body.optimized .site-nav,body.optimized .drawer,body.optimized .bottom-player,body.optimized .overlay,body.optimized .hero-tag,body.optimized .home-stat{backdrop-filter:none;-webkit-backdrop-filter:none}
-body.optimized .glass{background:#1a2224}
+body.optimized *,body.optimized *::before,body.optimized *::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+body.optimized .glass,body.optimized .person-card,body.optimized .home-stat,body.optimized .btn-ghost{background:#1a2224}
+body.optimized .site-nav{background:#101516}
+body.optimized .drawer,body.optimized .bottom-player,body.optimized .toast{background:#141a1b}
+body.optimized .overlay,body.optimized .drawer-overlay{background:rgba(8,11,12,.88)}
+body.optimized .hero-tag{background:#141a1b}
+body.optimized .person-banner{background:linear-gradient(120deg,#2a2f26,#1d2422 60%,#1a2224)}
+body.optimized .song-year-badge,body.optimized .album-status{background:#101516}
 body.optimized .glow-hover:hover,body.optimized .person-card:hover,body.optimized .btn:hover{transform:none;box-shadow:none}
 body.optimized .hero-glow{animation:none}
 body.optimized *{transition-duration:.05s!important}
@@ -321,6 +327,10 @@ body.optimized *{transition-duration:.05s!important}
 @media (max-width:1024px){.home-latest{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:768px){
   .nav-links{display:none}.menu-btn{display:flex}
+  .nav-inner{gap:12px}.brand{min-width:0}.brand-name{white-space:nowrap}
+  .nav-actions{margin-left:auto;gap:8px;flex-shrink:0}
+  .icon-btn{min-height:38px;padding:8px 12px}
+  .menu-btn{width:38px;height:38px;align-items:center;justify-content:center;padding:8px}
   .hero{padding:80px 0 70px;min-height:60vh}
   .stats-strip{grid-template-columns:repeat(2,1fr)}
   .bp-volume,.bp-progress-col .bp-time{display:none}
