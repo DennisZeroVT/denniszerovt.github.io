@@ -132,7 +132,7 @@ details summary{cursor:pointer;font-size:12.5px;color:var(--muted);font-weight:6
       <div class="head"><h3 id="listTitle">Blog Posts</h3><button class="btn btn-sm btn-gold" onclick="newItem()" id="newBtn" disabled>+ New</button></div>
       <div id="itemList"><p style="color:var(--muted);font-size:13px;padding:8px">Connect to GitHub to load content.</p></div>
     </div>
-    <div class="editor" id="editor"><div class="placeholder">Enter token → Connect → select an item.<br><br>Use a <b>fine-grained token</b> limited to this repo with <b>Contents: Read &amp; write</b>.</div></div>
+    <div class="editor" id="editor"><div class="placeholder">Enter token → Connect → select an item.<br><br>Use a <b>fine-grained token</b> limited to this repo with <b>Contents: Read &amp; write</b>. After connecting, the token is saved in this browser on this device so you don't have to paste it again — <b>Lock</b> removes it.</div></div>
   </div>
 </div>
 
@@ -158,8 +158,8 @@ async function gateSubmit() {
   enterApp();
 }
 function enterApp() { document.getElementById('gate').classList.add('hidden'); document.getElementById('app').style.display = 'block'; }
-function lock() { sessionStorage.removeItem('cmsUnlocked'); location.reload(); }
-function resetPass() { if (confirm('Reset the CMS password on this device?')) { localStorage.removeItem('cmsPassHash'); location.reload(); } }
+function lock() { sessionStorage.removeItem('cmsUnlocked'); localStorage.removeItem('cmsToken'); sessionStorage.removeItem('cmsToken'); location.reload(); }
+function resetPass() { if (confirm('Reset the CMS password on this device?')) { localStorage.removeItem('cmsPassHash'); localStorage.removeItem('cmsToken'); sessionStorage.removeItem('cmsToken'); sessionStorage.removeItem('cmsUnlocked'); location.reload(); } }
 document.getElementById('gatePass').addEventListener('keydown', e => { if (e.key === 'Enter') gateSubmit(); });
 
 /* ---------- state ---------- */
@@ -194,7 +194,7 @@ async function connect() {
     const f = await gh(`/repos/${G.repo}/contents/app.js?ref=${G.branch}`);
     G.sha = f.sha; G.text = b64decode(f.content);
     G.data = parseData(G.text);
-    sessionStorage.setItem('cmsToken', G.token);
+    localStorage.setItem('cmsToken', G.token); sessionStorage.removeItem('cmsToken');
     $('connDot').classList.add('on'); $('newBtn').disabled = false;
     renderList(); renderEditor();
     toast('Connected — content loaded ✓');
@@ -450,8 +450,8 @@ $('editor').addEventListener('click', e => {
   markDirty(); renderEditor();
 });
 
-/* restore token for the session */
-const savedToken = sessionStorage.getItem('cmsToken');
+/* restore token saved on this device (cleared by Lock / password reset) */
+const savedToken = localStorage.getItem('cmsToken') || sessionStorage.getItem('cmsToken');
 if (savedToken) $('ghToken').value = savedToken;
 </script>
 </body>

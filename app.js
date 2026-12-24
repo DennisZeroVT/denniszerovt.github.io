@@ -820,7 +820,7 @@ function openSong(id){
   var plats=songPlatforms(song);
   $('ovStreaming').innerHTML=plats.length?plats.map(function(k){
     var m=STREAMING[k];
-    return '<a class="stream-btn" href="'+esc(m.artist)+'" target="_blank" rel="noopener" style="background:'+m.bg+';color:'+m.text+'"><i class="'+m.icon+'"></i>'+m.label+'</a>';
+    return '<a class="stream-btn" href="'+esc(m.artist)+'" target="_blank" rel="noopener"><i class="'+m.icon+'"></i>'+m.label+'</a>';
   }).join(''):'<span class="muted">Not available on any platform yet.</span>';
   var credits=song.credits||[];
   if(credits.length){
@@ -940,7 +940,7 @@ function openPerson(id){
   if(links.length){
     html+='<div class="overlay-section"><h3 class="overlay-h">Links</h3><div style="display:flex;gap:9px;flex-wrap:wrap">'+
       links.map(function(l){
-        return '<a class="stream-btn" href="'+esc(l.url)+'" target="_blank" rel="noopener" style="background:#1d2326;color:var(--cream);border:1px solid var(--line2)"><i class="'+l.icon+'"></i>'+esc(l.name)+'</a>';
+        return '<a class="stream-btn" href="'+esc(l.url)+'" target="_blank" rel="noopener"><i class="'+l.icon+'"></i>'+esc(l.name)+'</a>';
       }).join('')+'</div></div>';
   }
   $('personBody').innerHTML=html;

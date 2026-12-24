@@ -287,8 +287,9 @@ main{margin:0 auto;padding:106px clamp(20px,4vw,56px) 40px;max-width:1460px}
 .overlay-h{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--amber);margin-bottom:17px;display:flex;align-items:center;gap:14px}
 .overlay-h::after{content:"";flex:1;height:1px;background:var(--line2)}
 .stream-row{display:flex;flex-wrap:wrap;gap:9px}
-.stream-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:12px 20px;border-radius:999px;font-weight:900;font-size:14px;line-height:1;white-space:nowrap;flex:none;transition:.22s}
-.stream-btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.stream-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:12px 20px;border-radius:999px;font-weight:900;font-size:14px;line-height:1;white-space:nowrap;flex:none;transition:.22s;background:#1d2326;color:var(--cream);border:1px solid rgba(231,209,156,.28)}
+.stream-btn i{color:var(--gold);font-size:16px}
+.stream-btn:hover{transform:translateY(-2px);border-color:var(--gold);color:var(--gold)}
 .credit-row{display:flex;align-items:center;gap:15px;padding:14px 16px;border-radius:18px;background:#1a2124;border:1px solid var(--line2);margin-bottom:9px}
 .credit-avatar{width:50px;height:50px;border-radius:16px;overflow:hidden;flex:none;background:#232b2e;display:flex;align-items:center;justify-content:center;color:var(--muted)}
 .credit-avatar img{width:100%;height:100%;object-fit:cover}
