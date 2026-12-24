@@ -319,6 +319,14 @@ function songPlatforms(song){
   (song.badges||[]).forEach(function(b){var k=PLATFORM_ALIAS[badgeLabel(b).trim().toLowerCase()];if(k)on[k]=true;});
   return PLATFORM_ORDER.filter(function(k){return on[k];});
 }
+function platformUrl(song,k){
+  var track=song&&song.streaming?String(song.streaming[k]||'').trim():'';
+  return track||STREAMING[k].artist;
+}
+function platformTitle(song,k){
+  var track=song&&song.streaming?String(song.streaming[k]||'').trim():'';
+  return STREAMING[k].label+(track?' track':' artist page');
+}
 var SOCIAL={
   twitter:{label:'X / Twitter',icon:'fab fa-x-twitter',base:'https://x.com/'},
   twitch:{label:'Twitch',icon:'fab fa-twitch',base:'https://twitch.tv/'},
@@ -496,7 +504,7 @@ function platRowHtml(song){
   if(!plats.length)return '<span class="plat-row plat-none"><span class="plat-none-label">Not out yet</span></span>';
   return '<span class="plat-row">'+plats.map(function(k){
     var m=STREAMING[k];
-    return '<a href="'+esc(m.artist)+'" target="_blank" rel="noopener" title="'+m.label+' artist page" aria-label="'+m.label+'" data-stop="1"><i class="'+m.icon+'"></i>'+m.label+'</a>';
+    return '<a href="'+esc(platformUrl(song,k))+'" target="_blank" rel="noopener" title="'+esc(platformTitle(song,k))+'" aria-label="'+esc(platformTitle(song,k))+'" data-stop="1"><i class="'+m.icon+'"></i>'+m.label+'</a>';
   }).join('')+'</span>';
 }
 function eqHtml(){return '<span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>';}
@@ -820,7 +828,7 @@ function openSong(id){
   var plats=songPlatforms(song);
   $('ovStreaming').innerHTML=plats.length?plats.map(function(k){
     var m=STREAMING[k];
-    return '<a class="stream-btn" href="'+esc(m.artist)+'" target="_blank" rel="noopener"><i class="'+m.icon+'"></i>'+m.label+'</a>';
+    return '<a class="stream-btn" href="'+esc(platformUrl(song,k))+'" target="_blank" rel="noopener" title="'+esc(platformTitle(song,k))+'" aria-label="'+esc(platformTitle(song,k))+'"><i class="'+m.icon+'"></i>'+m.label+'</a>';
   }).join(''):'<span class="muted">Not available on any platform yet.</span>';
   var credits=song.credits||[];
   if(credits.length){

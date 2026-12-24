@@ -80,6 +80,10 @@ input[type=checkbox]{width:auto;accent-color:var(--accent)}
 .add-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
 .checks{display:flex;gap:16px}
 .checks label{display:flex;gap:7px;align-items:center;font-size:13px;color:var(--text);text-transform:none;letter-spacing:0;font-weight:600}
+.plat-editor{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;background:rgba(16,21,22,.4)}
+.plat-editor .plat-toggle{display:flex;gap:8px;align-items:center;font-size:13px;font-weight:700;color:var(--text);cursor:pointer}
+.plat-editor .plat-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.plat-editor .field{margin:10px 0 0}
 details{margin-top:8px}
 details summary{cursor:pointer;font-size:12.5px;color:var(--muted);font-weight:600;margin-bottom:10px}
 #toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,16px);background:#1c2426;border:1px solid var(--line2);color:var(--cream);padding:11px 22px;border-radius:999px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:.3s;z-index:99;max-width:90vw}
@@ -168,6 +172,9 @@ const TITLES = { posts: 'Blog Posts', songs: 'Songs', people: 'People', categori
 const STATUSES = ['Released', 'Work in Progress', 'Pending', 'Announced', 'Demo'];
 const STATUS_COLORS = { 'Released': '#10B981', 'Work in Progress': '#F59E0B', 'Pending': '#6B7280', 'Announced': '#3B82F6', 'Demo': '#8B5CF6' };
 const PLATS = [['spotify', 'Spotify', '#1DB954'], ['apple', 'Apple Music', '#FA243C'], ['tidal', 'Tidal', '#000000'], ['amazon', 'Amazon', '#FF9900'], ['deezer', 'Deezer', '#FEAA2D'], ['youtube', 'YouTube Music', '#FF0000']];
+const PLAT_ALIAS = { 'spotify': 'spotify', 'apple': 'apple', 'apple music': 'apple', 'tidal': 'tidal', 'amazon': 'amazon', 'amazon music': 'amazon', 'deezer': 'deezer', 'youtube': 'youtube', 'youtube music': 'youtube' };
+const platBadgeKey = b => PLAT_ALIAS[String((b && b.label) || b || '').trim().toLowerCase()];
+const platOn = (s, k) => !!(((s.streaming || {})[k] && String(s.streaming[k]).trim()) || (s.badges || []).some(b => platBadgeKey(b) === k));
 const SOCIALS = ['twitter', 'twitch', 'youtube', 'instagram', 'spotify', 'website'];
 let G = { token: '', repo: '', branch: 'main', sha: '', text: '', data: null, tab: 'posts', sel: -1, dirty: false };
 const $ = id => document.getElementById(id);
@@ -226,7 +233,7 @@ function buildSection() {
   const d = G.data;
   d.songs.forEach(s => {
     s.badges = [{ label: s.status || 'Released', color: STATUS_COLORS[s.status] || '#E7D19C' }]
-      .concat(PLATS.filter(([k]) => (s.streaming || {})[k] && s.streaming[k].trim()).map(([, label, color]) => ({ label, color })));
+      .concat(PLATS.filter(([k]) => platOn(s, k)).map(([, label, color]) => ({ label, color })));
   });
   const order = [['SITE_SONGS', d.songs], ['SITE_ALBUMS', d.albums], ['SITE_PEOPLE', d.people], ['SITE_CATEGORIES', d.categories], ['SITE_POSTS', d.posts]];
   return START + '\n' + order.map(([n, v]) => 'const ' + n + ' = ' + JSON.stringify(v, null, 2) + ';').join('\n') + '\n' + END;
@@ -362,8 +369,12 @@ function renderEditor() {
       ${F('Genres (comma separated)', 'genres', (it.genres || []).join(', ')).replace('data-k="genres"', 'data-k="genres" data-type="csv"')}
       ${ASSET('Cover art', 'cover', it.cover || '', 'cover', 'image/*')}
       ${ASSET('Audio file', 'audio', it.audio || '', 'audio', 'audio/*')}
-      <div class="section-label">Streaming links</div><div class="grid2">${PLATS.map(([k, label]) => F(label, 'streaming.' + k, (it.streaming || {})[k] || '')).join('')}</div>
-      <p style="font-size:11.5px;color:var(--muted)">Filled links show the platform badge on the site. All buttons point to your artist pages.</p>
+      <div class="section-label">Platform badges</div>
+      ${PLATS.map(([k, label, color]) => { const on = platOn(it, k); return `<div class="plat-editor">
+        <label class="plat-toggle"><input type="checkbox" data-plat="${k}"${on ? ' checked' : ''}><span class="plat-dot" style="background:${color}"></span>${label} badge</label>
+        ${on ? `<div class="field"><label>${label} track URL</label><input data-k="streaming.${k}" value="${esc((it.streaming || {})[k] || '')}" placeholder="Track URL (empty = artist page)"></div>` : ''}
+      </div>`; }).join('')}
+      <p style="font-size:11.5px;color:var(--muted)">Tick a badge to show that platform button on the site. Paste the track URL, or leave it empty and the button goes to your artist page.</p>
       ${blocksEditor(it.blocks)}
       ${creditsEditor(it.credits, false)}
       <details><summary>Legacy story fields (used when there are no blocks)</summary>
@@ -408,7 +419,19 @@ function applyField(el) {
   if (el.dataset.type === 'csv') val = val.split(',').map(s => s.trim()).filter(Boolean);
   else if (el.dataset.type === 'lines') val = val.split('\n').map(s => s.trim()).filter(Boolean);
   else if (el.type === 'number') val = parseInt(val) || '';
-  if (el.dataset.tag) {
+  if (el.dataset.plat) {
+    const k = el.dataset.plat;
+    const [, label, color] = PLATS.find(([pk]) => pk === k) || [];
+    it.streaming = it.streaming || {};
+    it.badges = (it.badges || []).filter(b => platBadgeKey(b) !== k);
+    if (el.checked) {
+      it.badges.push({ label, color });
+      if (it.streaming[k] == null) it.streaming[k] = '';
+    } else {
+      it.streaming[k] = '';
+    }
+    markDirty(); renderEditor(); return;
+  } else if (el.dataset.tag) {
     const tags = new Set(it.tags || []);
     el.checked ? tags.add(el.dataset.tag) : tags.delete(el.dataset.tag);
     it.tags = [...tags];
