@@ -795,3 +795,30 @@ body.lq #ovBlocks .block-text{background:#0a0e10;border-color:rgba(231,209,156,.
   #ovBlocks .block-divider{margin:20px 14px}
   #ovBlocks .block-text + .block-divider{margin-top:-24px}
 }
+
+/* ============================================================
+   Home hero tightening (2026-12-24): no collab pill, no
+   stretched dead space. Columns sit at natural height,
+   stats directly under the featured card, Fuji shows
+   through the freed space below. Frosted HQ / solid LQ
+   unchanged.
+   ============================================================ */
+.hero{align-items:start}
+.hero-main{justify-content:flex-start;padding:clamp(26px,3.2vw,44px)}
+.hero h1{font-size:clamp(48px,6vw,88px);margin:0 0 4px}
+.hero-sub{margin-top:14px}
+.hero-cta{margin-top:24px}
+.stream-rail{margin-top:20px}
+.hero-side{align-content:start}
+@media (min-width:1101px){
+  .hero-side{align-content:start}
+}
+.stat{padding:18px 18px}
+.stat .num{font-size:38px}
+.marquee{margin-top:18px}
+@media (max-width:560px){
+  .hero-main{padding:24px 20px}
+  .hero h1{font-size:clamp(44px,13vw,60px)}
+  .stat{padding:15px 16px}
+  .stat .num{font-size:32px}
+}
