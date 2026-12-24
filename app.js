@@ -47,9 +47,7 @@ const SITE_SONGS = [
     },
     "blocks": [
       { "type": "text", "heading": "Why it was made", "content": "I made this song as a sort of showcase how much i improved\n\neven tho i original planned to over throw stuck in time whice ironicly i did top it but not by a lot but its so much better mix and master wise" },
-      { "type": "divider" },
       { "type": "text", "heading": "Theme", "content": "The irony is that i wanted for the first time a happy and inspiration song whice worked really well" },
-      { "type": "divider" },
       { "type": "image", "src": "https://denniszerovt.github.io/images/posts/1787264077248-1000069525.jpg", "caption": "The project (the biggest project file i made yet)" }
     ],
     "credits": [{ "role": "Drums", "name": "Kula", "personId": "kula" }],
@@ -88,7 +86,6 @@ const SITE_SONGS = [
       { "type": "text", "heading": "About", "content": "Adrenaline is the third remake of an old song I wrote 2 years ago with the same name.\nI wanted to make the final version to show that I have improved as a music producer." },
       { "type": "text", "heading": "Thoughts", "content": "The song uses a lot of FM instruments and Genesis SoundFonts for some elements. The trumpet has a harmony now, and there are a lot of key changes." },
       { "type": "text", "heading": "Behind the Scenes", "content": "I brought back Kula for the drums. We actually had two drum takes — one was a draft and the last one was the final one. Again, he did a great job. I really love the energy of the descending harmony chorus." },
-      { "type": "divider" },
       { "type": "text", "heading": "version history", "content": "here shows the history of this song" },
       { "type": "video", "src": "", "url": "https://www.youtube.com/watch?v=MBxLK-FmkI0", "caption": "second remaster" },
       { "type": "video", "src": "", "url": "https://www.youtube.com/watch?v=CEEKVptauro", "caption": "original" }
