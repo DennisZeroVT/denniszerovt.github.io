@@ -17,9 +17,10 @@
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <link rel="preload" as="image" href="bk-opt.svg">
-<link rel="stylesheet" href="theme.css?v=modern-11">
+<link rel="stylesheet" href="theme.css?v=modern-12">
 </head>
 <body>
+<script>try{if(localStorage.getItem('dz-quality')==='lq')document.body.classList.add('lq');}catch(e){}</script>
 <div class="backdrop" aria-hidden="true"></div>
 <div class="aurora" aria-hidden="true"></div>
 <div class="grain" aria-hidden="true"></div>
@@ -38,7 +39,7 @@
     <button class="top-link" data-page="collabs"><i class="fas fa-handshake"></i>Collabs</button>
     <button class="top-link" data-page="friends"><i class="fas fa-heart"></i>Friends</button>
   </nav>
-  <button class="hq-btn hq-toggle" aria-pressed="false" title="Toggle quality">HQ</button>
+  <button class="hq-btn hq-toggle" aria-pressed="false" title="Tap for LQ (save battery)">HQ</button>
   <button id="menuBtn" class="menu-btn" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
 </header>
 
@@ -289,6 +290,6 @@
 <div id="toast" class="toast" role="status"></div>
 <audio id="songAudio" preload="metadata"></audio>
 <noscript><p style="padding:120px 24px;text-align:center" class="muted">This site needs JavaScript to load the catalog.</p></noscript>
-<script src="app.js?v=modern-11"></script>
+<script src="app.js?v=modern-12"></script>
 </body>
 </html>

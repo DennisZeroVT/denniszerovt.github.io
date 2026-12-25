@@ -1040,7 +1040,11 @@ document.addEventListener('keydown',function(e){
 });
 
 /* ================= HQ / LQ ================= */
-var lq=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* HQ is the default on first visit. Only a saved LQ choice
+   (localStorage dz-quality=lq) starts in LQ. Reduced-motion
+   still disables animation via the CSS media query. */
+var lq=false;
+try{lq=localStorage.getItem('dz-quality')==='lq';}catch(e){}
 function applyQuality(announce){
   document.body.classList.toggle('lq',lq);
   document.querySelectorAll('.hq-toggle').forEach(function(b){
@@ -1052,7 +1056,7 @@ function applyQuality(announce){
   if(announce)showToast(lq?'Performance mode on — effects reduced':'High quality mode on');
 }
 document.querySelectorAll('.hq-toggle').forEach(function(b){
-  b.addEventListener('click',function(e){e.stopPropagation();lq=!lq;applyQuality(true);});
+  b.addEventListener('click',function(e){e.stopPropagation();lq=!lq;try{localStorage.setItem('dz-quality',lq?'lq':'hq');}catch(err){}applyQuality(true);});
 });
 
 /* ================= boot ================= */
