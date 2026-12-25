@@ -16,7 +16,8 @@
 <link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-<link rel="stylesheet" href="theme.css?v=modern-10">
+<link rel="preload" as="image" href="bk-opt.svg">
+<link rel="stylesheet" href="theme.css?v=modern-11">
 </head>
 <body>
 <div class="backdrop" aria-hidden="true"></div>
@@ -27,7 +28,7 @@
 <!-- ======= TOP BAR ======= -->
 <header class="topbar">
   <button class="brand" data-page="home" aria-label="DennisZeroVT home">
-    <img src="icons/pfp.png" alt="">
+    <img src="icons/pfp-opt.svg" alt="" decoding="async">
     <b>Dennis<em>Zero</em>VT</b>
   </button>
   <nav class="top-nav" aria-label="Primary">
@@ -44,7 +45,7 @@
 <div id="drawerOverlay" class="drawer-overlay hidden"></div>
 <aside id="drawer" class="drawer" aria-label="Mobile menu" hidden>
   <div class="drawer-head">
-    <img src="icons/pfp.png" alt="">
+    <img src="icons/pfp-opt.svg" alt="" decoding="async">
     <div><b>DennisZeroVT</b><span>Producer</span></div>
   </div>
   <button class="drawer-btn" data-page="home"><i class="fas fa-house"></i>Home</button>
@@ -288,6 +289,6 @@
 <div id="toast" class="toast" role="status"></div>
 <audio id="songAudio" preload="metadata"></audio>
 <noscript><p style="padding:120px 24px;text-align:center" class="muted">This site needs JavaScript to load the catalog.</p></noscript>
-<script src="app.js?v=modern-10"></script>
+<script src="app.js?v=modern-11"></script>
 </body>
 </html>

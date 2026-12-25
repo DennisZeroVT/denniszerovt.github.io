@@ -48,14 +48,14 @@ const SITE_SONGS = [
     "blocks": [
       { "type": "text", "heading": "Why it was made", "content": "I made this song as a sort of showcase how much i improved\n\neven tho i original planned to over throw stuck in time whice ironicly i did top it but not by a lot but its so much better mix and master wise" },
       { "type": "text", "heading": "Theme", "content": "The irony is that i wanted for the first time a happy and inspiration song whice worked really well" },
-      { "type": "image", "src": "https://denniszerovt.github.io/images/posts/1787264077248-1000069525.jpg", "caption": "The project (the biggest project file i made yet)" }
+      { "type": "image", "src": "images/posts/1787264077248-1000069525-opt.svg", "caption": "The project (the biggest project file i made yet)" }
     ],
     "credits": [{ "role": "Drums", "name": "Kula", "personId": "kula" }],
     "about": "",
     "thoughts": "",
     "miscellaneous": "",
     "behindTheScenes": "",
-    "cover": "https://denniszerovt.github.io/SongData/AlbumArt/1787263742565-1000069524.jpg",
+    "cover": "SongData/AlbumArt/1787263742565-1000069524-opt.svg",
     "audio": "https://denniszerovt.github.io/SongData/Songs/1787263769590-Don't-Your-Sight-(final).mp3"
   },
   {
@@ -80,7 +80,7 @@ const SITE_SONGS = [
     "thoughts": "The song uses a lot of FM instruments and Genesis SoundFonts for some elements. The trumpet has a harmony now, and there are a lot of key changes.",
     "miscellaneous": "I brought back Kula for the drums. We actually had two drum takes — one was a draft and the last one was the final one. Again, he did a great job. I really love the energy of the descending harmony chorus.",
     "behindTheScenes": "",
-    "cover": "https://denniszerovt.github.io/SongData/AlbumArt/1781376777984-andrenaline.png",
+    "cover": "SongData/AlbumArt/1781376777984-andrenaline-opt.svg",
     "audio": "https://denniszerovt.github.io/SongData/Songs/1781377044884-adrenaline-final-mix.mp3",
     "blocks": [
       { "type": "text", "heading": "About", "content": "Adrenaline is the third remake of an old song I wrote 2 years ago with the same name.\nI wanted to make the final version to show that I have improved as a music producer." },
@@ -100,7 +100,7 @@ const SITE_SONGS = [
     "status": "Released",
     "genres": ["Ambient", "Lo-fi"],
     "audio": "SongData/Songs/snowfall.mp3",
-    "cover": "SongData/AlbumArt/snowfall.png",
+    "cover": "SongData/AlbumArt/snowfall-opt.svg",
     "coverEmoji": "🌨️",
     "badges": [
       { "label": "Released", "color": "#10B981" },
@@ -133,7 +133,7 @@ const SITE_SONGS = [
     "status": "Released",
     "genres": ["Rock", "Alternative"],
     "audio": "SongData/Songs/stuckintime.mp3",
-    "cover": "SongData/AlbumArt/stuckintime.png",
+    "cover": "SongData/AlbumArt/stuckintime-opt.svg",
     "coverEmoji": "🕒",
     "badges": [
       { "label": "Released", "color": "#10B981" },
@@ -194,7 +194,7 @@ const SITE_PEOPLE = [
     "name": "Erik",
     "handle": "eri_k416",
     "role": "Friend // eri_k416",
-    "avatar": "Friends/erik.png",
+    "avatar": "Friends/erik-opt.svg",
     "bio": "Erik is the second best friend i discovered in my second discord server we have played minecraft and terreria together and became close friends",
     "tags": ["friend", "collab"],
     "links": { "twitter": "https://x.com/eri_k416?s=20", "spotify": "https://open.spotify.com/track/0TxrNlfNSlwuncbt0wpVH6", "instagram": "", "website": "" },
@@ -623,7 +623,7 @@ function renderBlocks(blocks){
     }
     if(b.type==='divider')return '<div class="block-divider"></div>';
     if(b.type==='image'&&b.src){
-      return '<figure class="block-image"><img loading="lazy" src="'+esc(b.src)+'" alt="'+esc(b.caption||'')+'" data-zoom="'+esc(b.src)+'">'+
+      return '<figure class="block-image"><img loading="lazy" decoding="async" src="'+esc(b.src)+'" alt="'+esc(b.caption||'')+'" data-zoom="'+esc(b.src)+'">'+
         (b.caption?'<figcaption class="block-cap">'+esc(b.caption)+'</figcaption>':'')+'</figure>';
     }
     if(b.type==='video'&&b.url){
@@ -638,7 +638,7 @@ function renderBlocks(blocks){
       var person=b.personId?personById(b.personId):null;
       var chips='';
       if(song)chips+='<button class="ref-chip" data-ref-song="'+esc(song.id)+'"><span class="ref-thumb">'+coverHtml(song)+'</span><span><span class="ref-kind">Song</span><span class="ref-name">'+esc(song.title)+'</span></span><i class="fas fa-arrow-up-right-from-square" style="color:var(--amber);font-size:12px"></i></button>';
-      if(person)chips+='<button class="ref-chip" data-ref-person="'+esc(person.id)+'"><span class="ref-thumb"><img loading="lazy" src="'+esc(person.avatar)+'" alt=""></span><span><span class="ref-kind">Person</span><span class="ref-name">'+esc(person.name)+'</span></span><i class="fas fa-arrow-up-right-from-square" style="color:var(--amber);font-size:12px"></i></button>';
+      if(person)chips+='<button class="ref-chip" data-ref-person="'+esc(person.id)+'"><span class="ref-thumb"><img loading="lazy" decoding="async" src="'+esc(person.avatar)+'" alt=""></span><span><span class="ref-kind">Person</span><span class="ref-name">'+esc(person.name)+'</span></span><i class="fas fa-arrow-up-right-from-square" style="color:var(--amber);font-size:12px"></i></button>';
       return '<div style="margin:16px 0">'+(b.note?'<div class="block-cap" style="margin:0 0 10px">'+esc(b.note)+'</div>':'')+
         '<div style="display:flex;gap:9px;flex-wrap:wrap">'+chips+'</div></div>';
     }
@@ -741,7 +741,7 @@ function personCard(p){
   }).join('');
   return '<article class="person-card glass" data-person="'+esc(p.id)+'" tabindex="0" role="button" aria-label="Open '+esc(p.name)+'">'+
     '<div class="person-top"><span class="person-banner" aria-hidden="true"></span>'+
-    '<img class="person-avatar" loading="lazy" src="'+esc(p.avatar)+'" alt="'+esc(p.name)+'"></div>'+
+    '<img class="person-avatar" loading="lazy" decoding="async" src="'+esc(p.avatar)+'" alt="'+esc(p.name)+'"></div>'+
     '<div class="person-body"><div class="person-name">'+esc(p.name)+'</div>'+
     '<div class="person-handle">'+esc(p.handle||'')+'</div>'+
     '<span class="role-pill">'+roleLabel(p)+'</span>'+
@@ -836,7 +836,7 @@ function openSong(id){
     $('ovCredits').innerHTML=credits.map(function(c){
       var person=c.personId?personById(c.personId):null;
       var name=(person?person.name:c.name)||'Unknown';
-      var avatar=person?'<img loading="lazy" src="'+esc(person.avatar)+'" alt="">':'<i class="fas fa-user"></i>';
+      var avatar=person?'<img loading="lazy" decoding="async" src="'+esc(person.avatar)+'" alt="">':'<i class="fas fa-user"></i>';
       var nameHtml=person
         ?'<button class="credit-name" data-credit-person="'+esc(person.id)+'">'+esc(name)+' <i class="fas fa-arrow-up-right-from-square"></i></button>'
         :'<span class="credit-name">'+esc(name)+'</span>';
@@ -925,7 +925,7 @@ function openAlbum(id){
 
 function openPerson(id){
   var p=personById(id); if(!p)return;
-  $('personHead').innerHTML='<div class="person-hero"><img src="'+esc(p.avatar)+'" alt="'+esc(p.name)+'">'+
+  $('personHead').innerHTML='<div class="person-hero"><img decoding="async" src="'+esc(p.avatar)+'" alt="'+esc(p.name)+'">'+
     '<div><span class="kicker">'+esc(roleLabel(p))+'</span>'+
     '<h2 class="overlay-title" style="margin-bottom:6px">'+esc(p.name)+'</h2>'+
     '<p style="color:var(--amber);font-weight:700">'+esc(p.role||'')+'</p></div></div>';
@@ -965,7 +965,7 @@ function openPerson(id){
 function showDock(song){
   $('dockTitle').textContent=song.title;
   $('dockArtist').textContent=song.artist+' · '+song.year;
-  $('dockThumb').innerHTML=song.cover?'<img src="'+esc(song.cover)+'" alt="">':GOLD_NOTE;
+  $('dockThumb').innerHTML=song.cover?'<img decoding="async" src="'+esc(song.cover)+'" alt="">':GOLD_NOTE;
   $('dock').classList.add('show');
 }
 function hideDock(){$('dock').classList.remove('show');}

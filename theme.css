@@ -19,7 +19,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .hidden{display:none!important}
 .drawer[hidden],.overlay[hidden]{display:none!important}
 .muted{color:var(--muted)}
-.backdrop{position:fixed;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(11,14,17,.58),rgba(11,14,17,.86) 55%,rgba(11,14,17,.98)),url("bk.png") center 30%/cover no-repeat}
+.backdrop{position:fixed;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(11,14,17,.58),rgba(11,14,17,.86) 55%,rgba(11,14,17,.98)),url("bk-opt.svg") center 30%/cover no-repeat}
 .grain{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E")}
 .aurora{position:fixed;z-index:-1;width:60vw;height:60vw;border-radius:50%;filter:blur(120px);opacity:.10;pointer-events:none;background:radial-gradient(circle,var(--amber),transparent 65%);top:-25vw;right:-18vw;animation:drift 26s ease-in-out infinite alternate}
 @keyframes drift{to{transform:translate(-6vw,5vw) scale(1.12)}}
@@ -445,7 +445,7 @@ body.lq .marquee-track{animation:none!important}
    ============================================================ */
 html{scroll-behavior:auto}
 .aurora,.grain{display:none}                 /* no drifting glow, no grain */
-.backdrop{background:linear-gradient(180deg,rgba(11,14,17,.62),rgba(11,14,17,.90) 52%,#0b0e11 88%),url("bk.png") center 22%/cover no-repeat}
+.backdrop{background:linear-gradient(180deg,rgba(11,14,17,.62),rgba(11,14,17,.90) 52%,#0b0e11 88%),url("bk-opt.svg") center 22%/cover no-repeat}
 
 /* still indicators: no pulse, no glow */
 .avail-dot{animation:none;box-shadow:none}
@@ -538,7 +538,7 @@ main{padding-top:92px}
    read over cover art. Top bar stays solid. LQ (body.lq)
    rules above outrank these: solid panels, no blur.
    ============================================================ */
-.backdrop{background:linear-gradient(180deg,rgba(11,14,17,.46),rgba(11,14,17,.68) 48%,rgba(11,14,17,.88)),url("bk.png") center 22%/cover no-repeat}
+.backdrop{background:linear-gradient(180deg,rgba(11,14,17,.46),rgba(11,14,17,.68) 48%,rgba(11,14,17,.88)),url("bk-opt.svg") center 22%/cover no-repeat}
 .glass{
   background:linear-gradient(155deg,rgba(30,37,41,.58),rgba(12,16,19,.68));
   -webkit-backdrop-filter:blur(16px) saturate(1.25);
