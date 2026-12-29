@@ -14,11 +14,24 @@ const SITE_SONGS = [
     "status": "Work in Progress",
     "genres": [],
     "coverEmoji": "🎵",
-    "badges": [{ "label": "Work in Progress", "color": "#F59E0B" }],
+    "badges": [
+      {
+        "label": "Work in Progress",
+        "color": "#F59E0B"
+      }
+    ],
     "streaming": {},
     "blocks": [
-      { "type": "text", "heading": "About", "content": "Burning Away is about losing talent — that feeling that the thing you were good at is slowly slipping away, like it's burning out a little at a time." },
-      { "type": "text", "heading": "Theme", "content": "It's still a work in progress, so there's no audio or release date yet. I'm writing it while I'm in the middle of that feeling, not after it." }
+      {
+        "type": "text",
+        "heading": "About",
+        "content": "Burning Away is about losing talent — that feeling that the thing you were good at is slowly slipping away, like it's burning out a little at a time."
+      },
+      {
+        "type": "text",
+        "heading": "Theme",
+        "content": "It's still a work in progress, so there's no audio or release date yet. I'm writing it while I'm in the middle of that feeling, not after it."
+      }
     ],
     "credits": [],
     "about": "Burning Away is about losing talent — that feeling that the thing you were good at is slowly slipping away, like it's burning out a little at a time.",
@@ -34,9 +47,41 @@ const SITE_SONGS = [
     "artist": "DennisZeroVT",
     "year": 2026,
     "status": "Released",
-    "genres": ["Pop", "Rock"],
+    "genres": [
+      "Pop",
+      "Rock"
+    ],
     "coverEmoji": "🎵",
-    "badges": [{ "label": "Released", "color": "#10B981" }],
+    "badges": [
+      {
+        "label": "Released",
+        "color": "#10B981"
+      },
+      {
+        "label": "Spotify",
+        "color": "#1DB954"
+      },
+      {
+        "label": "Apple Music",
+        "color": "#FA243C"
+      },
+      {
+        "label": "Tidal",
+        "color": "#000000"
+      },
+      {
+        "label": "Amazon",
+        "color": "#FF9900"
+      },
+      {
+        "label": "Deezer",
+        "color": "#FEAA2D"
+      },
+      {
+        "label": "YouTube Music",
+        "color": "#FF0000"
+      }
+    ],
     "streaming": {
       "spotify": "https://open.spotify.com/artist/1sDYqTh1SQNJksxNAXbxyS",
       "apple": "https://music.apple.com/nl/artist/denniszerovt/1840250778",
@@ -46,11 +91,29 @@ const SITE_SONGS = [
       "youtube": "https://youtube.com/@denniszerovt"
     },
     "blocks": [
-      { "type": "text", "heading": "Why it was made", "content": "I made this song as a sort of showcase how much i improved\n\neven tho i original planned to over throw stuck in time whice ironicly i did top it but not by a lot but its so much better mix and master wise" },
-      { "type": "text", "heading": "Theme", "content": "The irony is that i wanted for the first time a happy and inspiration song whice worked really well" },
-      { "type": "image", "src": "images/posts/1787264077248-1000069525-opt.svg", "caption": "The project (the biggest project file i made yet)" }
+      {
+        "type": "text",
+        "heading": "Why it was made",
+        "content": "I made this song as a sort of showcase how much i improved\n\neven tho i original planned to over throw stuck in time whice ironicly i did top it but not by a lot but its so much better mix and master wise"
+      },
+      {
+        "type": "text",
+        "heading": "Theme",
+        "content": "The irony is that i wanted for the first time a happy and inspiration song whice worked really well"
+      },
+      {
+        "type": "image",
+        "src": "images/posts/1787264077248-1000069525-opt.svg",
+        "caption": "The project (the biggest project file i made yet)"
+      }
     ],
-    "credits": [{ "role": "Drums", "name": "Kula", "personId": "kula" }],
+    "credits": [
+      {
+        "role": "Drums",
+        "name": "Kula",
+        "personId": "kula"
+      }
+    ],
     "about": "",
     "thoughts": "",
     "miscellaneous": "",
@@ -64,18 +127,49 @@ const SITE_SONGS = [
     "artist": "DennisZeroVT",
     "year": 2026,
     "status": "Released",
-    "genres": ["Electronic", "Orchestral"],
+    "genres": [
+      "Electronic",
+      "Orchestral"
+    ],
     "coverEmoji": "🎵",
     "badges": [
-      { "label": "Released", "color": "#10B981" },
-      { "label": "Spotify", "color": "#1DB954" },
-      { "label": "Apple Music", "color": "#FA243C" },
-      { "label": "Tidal", "color": "#000000" },
-      { "label": "Amazon", "color": "#FF9900" },
-      { "label": "YouTube Music", "color": "#FF0000" },
-      { "label": "Deezer", "color": "#FEAA2D" }
+      {
+        "label": "Released",
+        "color": "#10B981"
+      },
+      {
+        "label": "Spotify",
+        "color": "#1DB954"
+      },
+      {
+        "label": "Apple Music",
+        "color": "#FA243C"
+      },
+      {
+        "label": "Tidal",
+        "color": "#000000"
+      },
+      {
+        "label": "Amazon",
+        "color": "#FF9900"
+      },
+      {
+        "label": "Deezer",
+        "color": "#FEAA2D"
+      },
+      {
+        "label": "YouTube Music",
+        "color": "#FF0000"
+      }
     ],
-    "streaming": { "spotify": "", "apple": "", "tidal": "", "youtube": "", "amazon": "", "deezer": "" },
+    "streaming": {
+      "spotify": "",
+      "apple": "",
+      "tidal": "",
+      "youtube": "",
+      "amazon": "",
+      "deezer": ""
+    },
     "about": "Adrenaline is the third remake of an old song I wrote 2 years ago with the same name.\nI wanted to make the final version to show that I have improved as a music producer.",
     "thoughts": "The song uses a lot of FM instruments and Genesis SoundFonts for some elements. The trumpet has a harmony now, and there are a lot of key changes.",
     "miscellaneous": "I brought back Kula for the drums. We actually had two drum takes — one was a draft and the last one was the final one. Again, he did a great job. I really love the energy of the descending harmony chorus.",
@@ -83,14 +177,46 @@ const SITE_SONGS = [
     "cover": "SongData/AlbumArt/1781376777984-andrenaline-opt.svg",
     "audio": "https://denniszerovt.github.io/SongData/Songs/1781377044884-adrenaline-final-mix.mp3",
     "blocks": [
-      { "type": "text", "heading": "About", "content": "Adrenaline is the third remake of an old song I wrote 2 years ago with the same name.\nI wanted to make the final version to show that I have improved as a music producer." },
-      { "type": "text", "heading": "Thoughts", "content": "The song uses a lot of FM instruments and Genesis SoundFonts for some elements. The trumpet has a harmony now, and there are a lot of key changes." },
-      { "type": "text", "heading": "Behind the Scenes", "content": "I brought back Kula for the drums. We actually had two drum takes — one was a draft and the last one was the final one. Again, he did a great job. I really love the energy of the descending harmony chorus." },
-      { "type": "text", "heading": "version history", "content": "here shows the history of this song" },
-      { "type": "video", "src": "", "url": "https://www.youtube.com/watch?v=MBxLK-FmkI0", "caption": "second remaster" },
-      { "type": "video", "src": "", "url": "https://www.youtube.com/watch?v=CEEKVptauro", "caption": "original" }
+      {
+        "type": "text",
+        "heading": "About",
+        "content": "Adrenaline is the third remake of an old song I wrote 2 years ago with the same name.\nI wanted to make the final version to show that I have improved as a music producer."
+      },
+      {
+        "type": "text",
+        "heading": "Thoughts",
+        "content": "The song uses a lot of FM instruments and Genesis SoundFonts for some elements. The trumpet has a harmony now, and there are a lot of key changes."
+      },
+      {
+        "type": "text",
+        "heading": "Behind the Scenes",
+        "content": "I brought back Kula for the drums. We actually had two drum takes — one was a draft and the last one was the final one. Again, he did a great job. I really love the energy of the descending harmony chorus."
+      },
+      {
+        "type": "text",
+        "heading": "version history",
+        "content": "here shows the history of this song"
+      },
+      {
+        "type": "video",
+        "src": "",
+        "url": "https://www.youtube.com/watch?v=MBxLK-FmkI0",
+        "caption": "second remaster"
+      },
+      {
+        "type": "video",
+        "src": "",
+        "url": "https://www.youtube.com/watch?v=CEEKVptauro",
+        "caption": "original"
+      }
     ],
-    "credits": [{ "role": "Drums", "name": "Kula", "personId": "kula" }]
+    "credits": [
+      {
+        "role": "Drums",
+        "name": "Kula",
+        "personId": "kula"
+      }
+    ]
   },
   {
     "id": "snowfall",
@@ -98,18 +224,42 @@ const SITE_SONGS = [
     "artist": "DennisZeroVT",
     "year": 2025,
     "status": "Released",
-    "genres": ["Ambient", "Lo-fi"],
+    "genres": [
+      "Ambient",
+      "Lo-fi"
+    ],
     "audio": "SongData/Songs/snowfall.mp3",
     "cover": "SongData/AlbumArt/snowfall-opt.svg",
     "coverEmoji": "🌨️",
     "badges": [
-      { "label": "Released", "color": "#10B981" },
-      { "label": "Spotify", "color": "#1DB954" },
-      { "label": "Apple Music", "color": "#FA243C" },
-      { "label": "Tidal", "color": "#000000" },
-      { "label": "Amazon", "color": "#FF9900" },
-      { "label": "YouTube Music", "color": "#FF0000" },
-      { "label": "Deezer", "color": "#FEAA2D" }
+      {
+        "label": "Released",
+        "color": "#10B981"
+      },
+      {
+        "label": "Spotify",
+        "color": "#1DB954"
+      },
+      {
+        "label": "Apple Music",
+        "color": "#FA243C"
+      },
+      {
+        "label": "Tidal",
+        "color": "#000000"
+      },
+      {
+        "label": "Amazon",
+        "color": "#FF9900"
+      },
+      {
+        "label": "Deezer",
+        "color": "#FEAA2D"
+      },
+      {
+        "label": "YouTube Music",
+        "color": "#FF0000"
+      }
     ],
     "streaming": {
       "spotify": "https://open.spotify.com/track/0TxrNlfNSlwuncbt0wpVH6?utm_source=generator",
@@ -123,7 +273,13 @@ const SITE_SONGS = [
     "thoughts": "This was the first time I ever wrote lyrics for a song. I didn't plan it that way — I just wanted to make something for Erik and the words came naturally. I remember sitting with the melody for a long time before anything clicked. When it finally did, it felt like the song wrote itself.",
     "miscellaneous": "The track is the first song I ever released. It was released on Spotify in 2025",
     "behindTheScenes": "I was using Studio One at the time. The arrangement started with just a piano line and some light percussion. The winter atmosphere came from layered pads and a lot of reverb on everything. I wanted it to feel like you were standing outside in the cold, watching snow fall slowly — calm but a little melancholic.",
-    "credits": [{ "role": "Inspiration", "name": "Erik", "personId": "erik" }]
+    "credits": [
+      {
+        "role": "Inspiration",
+        "name": "Erik",
+        "personId": "erik"
+      }
+    ]
   },
   {
     "id": "stuck_in_time",
@@ -131,18 +287,42 @@ const SITE_SONGS = [
     "artist": "DennisZeroVT",
     "year": 2026,
     "status": "Released",
-    "genres": ["Rock", "Alternative"],
+    "genres": [
+      "Rock",
+      "Alternative"
+    ],
     "audio": "SongData/Songs/stuckintime.mp3",
     "cover": "SongData/AlbumArt/stuckintime-opt.svg",
     "coverEmoji": "🕒",
     "badges": [
-      { "label": "Released", "color": "#10B981" },
-      { "label": "Spotify", "color": "#1DB954" },
-      { "label": "Apple Music", "color": "#FA243C" },
-      { "label": "Tidal", "color": "#000000" },
-      { "label": "Amazon", "color": "#FF9900" },
-      { "label": "YouTube Music", "color": "#FF0000" },
-      { "label": "Deezer", "color": "#FEAA2D" }
+      {
+        "label": "Released",
+        "color": "#10B981"
+      },
+      {
+        "label": "Spotify",
+        "color": "#1DB954"
+      },
+      {
+        "label": "Apple Music",
+        "color": "#FA243C"
+      },
+      {
+        "label": "Tidal",
+        "color": "#000000"
+      },
+      {
+        "label": "Amazon",
+        "color": "#FF9900"
+      },
+      {
+        "label": "Deezer",
+        "color": "#FEAA2D"
+      },
+      {
+        "label": "YouTube Music",
+        "color": "#FF0000"
+      }
     ],
     "streaming": {
       "spotify": "https://open.spotify.com/track/1UNqmaIFQVQia3Ogxtpu4x?si=994999e942f14ba4",
@@ -156,7 +336,13 @@ const SITE_SONGS = [
     "thoughts": "This song was inspired by a lot of personal experiences and conversations with friends. I wanted to capture that bittersweet feeling of nostalgia mixed with the anxiety of change. The lyrics came from a place of vulnerability, and I hope they resonate with anyone who's ever felt stuck in a moment they can't escape.",
     "miscellaneous": "the harmonies in the song is sang by me its actualy one of the first time i used my own voice in my song.",
     "behindTheScenes": "i went back in cubase for this one. The drums were recorded live by my friend Kula i met during an idol group project, which added a lot of energy to the track. I built the produced the song to finish and i send the mockup drums to kula and told him you can put your own spin to the drums and he killed it, like i put a half time section in it before the key change and he went insane on the half time section and his drums conbined with my guitars and the song just came alive, it was a really fun process and i hope to work with him again in the future.",
-    "credits": [{ "role": "Drums", "name": "Kula", "personId": "kula" }]
+    "credits": [
+      {
+        "role": "Drums",
+        "name": "Kula",
+        "personId": "kula"
+      }
+    ]
   }
 ];
 const SITE_ALBUMS = [
@@ -169,8 +355,18 @@ const SITE_ALBUMS = [
     "status": "In Progress",
     "description": "Solo EP",
     "tracklist": [
-      { "name": "Snowfall", "duration": "", "status": "planned", "key": "snowfall" },
-      { "name": "Stuck in tims", "duration": "", "status": "planned", "key": "stuck_in_time" }
+      {
+        "name": "Snowfall",
+        "duration": "",
+        "status": "planned",
+        "key": "snowfall"
+      },
+      {
+        "name": "Stuck in tims",
+        "duration": "",
+        "status": "planned",
+        "key": "stuck_in_time"
+      }
     ]
   }
 ];
@@ -182,8 +378,16 @@ const SITE_PEOPLE = [
     "role": "Vtuber, Mutual",
     "avatar": "https://denniszerovt.github.io/Friends/1791128159639-8QP1ksnW_400x400.jpg",
     "bio": "sayoki is a kind girl who was part of the failed idol group me and kula was a part of\nout of all the talents she was the only one who went on her way to contact me\nwe became good mutual and she was willing to sing for my releases in the future",
-    "tags": ["friend", "collab"],
-    "links": { "twitter": "sayoki_vt", "spotify": "", "instagram": "", "website": "https://sayoki.carrd.co/" },
+    "tags": [
+      "friend",
+      "collab"
+    ],
+    "links": {
+      "twitter": "sayoki_vt",
+      "spotify": "",
+      "instagram": "",
+      "website": "https://sayoki.carrd.co/"
+    },
     "projects": [],
     "icon": "fas fa-user",
     "showOnHome": true,
@@ -196,12 +400,29 @@ const SITE_PEOPLE = [
     "role": "Friend // eri_k416",
     "avatar": "Friends/erik-opt.svg",
     "bio": "Erik is the second best friend i discovered in my second discord server we have played minecraft and terreria together and became close friends",
-    "tags": ["friend", "collab"],
-    "links": { "twitter": "https://x.com/eri_k416?s=20", "spotify": "https://open.spotify.com/track/0TxrNlfNSlwuncbt0wpVH6", "instagram": "", "website": "" },
-    "credits": [{ "song": "Snowfall", "songId": "snowfall", "role": "Inspiration", "note": "His character Viona shaped the entire mood of the track" }],
+    "tags": [
+      "friend",
+      "collab"
+    ],
+    "links": {
+      "twitter": "https://x.com/eri_k416?s=20",
+      "spotify": "https://open.spotify.com/track/0TxrNlfNSlwuncbt0wpVH6",
+      "instagram": "",
+      "website": ""
+    },
+    "credits": [
+      {
+        "song": "Snowfall",
+        "songId": "snowfall",
+        "role": "Inspiration",
+        "note": "His character Viona shaped the entire mood of the track"
+      }
+    ],
     "icon": "fas fa-snowflake",
     "showOnHome": false,
-    "projects": ["Snowfall"]
+    "projects": [
+      "Snowfall"
+    ]
   },
   {
     "id": "kula",
@@ -210,11 +431,29 @@ const SITE_PEOPLE = [
     "role": "Friend, Drummer // @mee_yawwwwww",
     "avatar": "Friends/kula.png",
     "bio": "Kula is a musician and drummer I met during an idol group project. Even though the project eventually fell apart, we connected through music and he turned out to be a really chill guy. He mentioned wanting to be part of something, so I invited him to play drums on my single Stuck In Time. We worked well together, and I will likely ask him to handle the drums again in future projects.",
-    "tags": ["friend", "collab"],
-    "links": { "twitter": "https://x.com/mee_yawwwwww?s=20", "spotify": "", "instagram": "", "website": "" },
+    "tags": [
+      "friend",
+      "collab"
+    ],
+    "links": {
+      "twitter": "https://x.com/mee_yawwwwww?s=20",
+      "spotify": "",
+      "instagram": "",
+      "website": ""
+    },
     "credits": [
-      { "song": "Stuck In Time", "songId": "stuck_in_time", "role": "Drums", "note": "" },
-      { "song": "Adrenaline", "songId": "adrenaline", "role": "Drums", "note": "" }
+      {
+        "song": "Stuck In Time",
+        "songId": "stuck_in_time",
+        "role": "Drums",
+        "note": ""
+      },
+      {
+        "song": "Adrenaline",
+        "songId": "adrenaline",
+        "role": "Drums",
+        "note": ""
+      }
     ],
     "icon": "fas fa-drum"
   },
@@ -225,8 +464,12 @@ const SITE_PEOPLE = [
     "role": "best Friend, // @vivid_exile",
     "avatar": "Friends/vivid.png",
     "bio": "An ex-military veteran I met in my very first Discord server. Despite a troubled past he showed incredible strength and kindness. we became friends and helped each other through a lot. as he became my first friend when i came out of my shell, He was the person who got me back into streaming and introduced me to a whole new circle of people — including Erik",
-    "tags": ["friend"],
-    "links": { "twitter": "https://x.com/vivid_exile?s=20" },
+    "tags": [
+      "friend"
+    ],
+    "links": {
+      "twitter": "https://x.com/vivid_exile?s=20"
+    },
     "credits": [],
     "icon": "fas fa-guitar"
   },
@@ -237,8 +480,12 @@ const SITE_PEOPLE = [
     "role": "Friend, // @skylar_corgi",
     "avatar": "Friends/skylar.jpg",
     "bio": "Skylar is a best friend i met trough vivid on vivid first stream she and vivid are great support",
-    "tags": ["friend"],
-    "links": { "twitter": "https://x.com/skylar_corgi?s=20" },
+    "tags": [
+      "friend"
+    ],
+    "links": {
+      "twitter": "https://x.com/skylar_corgi?s=20"
+    },
     "credits": [],
     "icon": "fas fa-guitar"
   },
@@ -249,16 +496,46 @@ const SITE_PEOPLE = [
     "role": "Friend, // @Nox_Daemon",
     "avatar": "Friends/nox.jpg",
     "bio": "Nox is a friend i met trough vivid again lol, i saw vivid inetracting with nox a lot and weeks later she became on of my friends aswell,",
-    "tags": ["friend"],
-    "links": { "twitter": "https://x.com/Nox_Daemon?s=20" },
+    "tags": [
+      "friend"
+    ],
+    "links": {
+      "twitter": "https://x.com/Nox_Daemon?s=20"
+    },
     "credits": [],
     "icon": "fas fa-guitar"
   }
 ];
 const SITE_CATEGORIES = [
-  { "id": "gaming", "name": "Gaming", "color": "#E7D19C", "subs": ["Osu", "speedrunning"] },
-  { "id": "game-dev", "name": "Game Dev", "color": "#7FA8A0", "subs": ["Other projects"] },
-  { "id": "music-production", "name": "Music Production", "color": "#E5A44C", "subs": ["Snowfall", "Originals", "Remixes", "Soundtracks", "Behind the Beat"] }
+  {
+    "id": "gaming",
+    "name": "Gaming",
+    "color": "#E7D19C",
+    "subs": [
+      "Osu",
+      "speedrunning"
+    ]
+  },
+  {
+    "id": "game-dev",
+    "name": "Game Dev",
+    "color": "#7FA8A0",
+    "subs": [
+      "Other projects"
+    ]
+  },
+  {
+    "id": "music-production",
+    "name": "Music Production",
+    "color": "#E5A44C",
+    "subs": [
+      "Snowfall",
+      "Originals",
+      "Remixes",
+      "Soundtracks",
+      "Behind the Beat"
+    ]
+  }
 ];
 const SITE_POSTS = [
   {
@@ -269,8 +546,15 @@ const SITE_POSTS = [
     "date": "2026-12-10",
     "color": "",
     "blocks": [
-      { "type": "text", "content": "I'm working on a new song called Burning Away.\n\nIt's about losing talent — that slow, scary feeling that the thing you were good at is slipping away from you, like it's burning out a little at a time. I'm writing it while I'm still in the middle of that feeling.\n\nIt's a work in progress, so there's no audio or release date yet. I'll share more as it takes shape." },
-      { "type": "ref", "songId": "song-1796933224363", "note": "Burning Away — Work in Progress" }
+      {
+        "type": "text",
+        "content": "I'm working on a new song called Burning Away.\n\nIt's about losing talent — that slow, scary feeling that the thing you were good at is slipping away from you, like it's burning out a little at a time. I'm writing it while I'm still in the middle of that feeling.\n\nIt's a work in progress, so there's no audio or release date yet. I'll share more as it takes shape."
+      },
+      {
+        "type": "ref",
+        "songId": "song-1796933224363",
+        "note": "Burning Away — Work in Progress"
+      }
     ]
   },
   {
@@ -281,8 +565,10 @@ const SITE_POSTS = [
     "date": "2026-06-14",
     "color": "",
     "blocks": [
-      { "type": "text", "content": "GG i got my second best play on osu 206 pp - my second 200 pp lets go\n\nthe bg gave me powers - bless mika" },
-      { "type": "video", "src": "", "url": "https://youtu.be/PfoJg2idmF8", "caption": "" }
+      {
+        "type": "text",
+        "content": "GG i got my second best play on osu 206 pp - my second 200 pp lets go\n\nthe bg gave me powers - bless mika"
+      }
     ]
   }
 ];
